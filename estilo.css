@@ -74,7 +74,13 @@ nav button[aria-pressed=true]::before {content:"";position:absolute;inset:0;back
 }
 @media(max-width:850px),(max-aspect-ratio:1/1) {
   main {height:max(565px,calc(100svh - 137px))}
-  main::before {background-size:134% min(73vw,55%),136% min(73vw,55%);background-position:50% top,50% bottom;background-image:url(jardin.webp),url(jardin.webp);mask-image:linear-gradient(black,black 12%,transparent 29%,transparent 68%,black 86%)}
+  main::before {
+    /* Keep the illustration's clear center wider than the logo and both sprigs. */
+    background-size:max(134%,800px) min(73vw,55%),136% min(73vw,55%);
+    background-position:50% top,50% bottom;
+    background-image:url(jardin.webp),url(jardin.webp);
+    mask-image:linear-gradient(black,black 12%,transparent 29%,transparent 68%,black 86%);
+  }
   header {padding-top:2.5svh;font-size:11px}
   section {flex-direction:column;padding-bottom:4svh}
   .details {width:100%;margin:2.2svh 0 0}
