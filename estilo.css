@@ -47,6 +47,31 @@ nav i {display:block;height:clamp(50px,7.5svh,85px);width:100%;margin:0 auto 4px
 nav i::before {content:"";position:absolute;inset:0;margin:auto;width:clamp(52px,7.8svh,88px);height:100%;background:url(sabores.webp) var(--offset) center /500% auto no-repeat;mix-blend-mode:multiply}
 nav button[aria-pressed=true] {color:var(--color)}
 nav button[aria-pressed=true]::before {content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--tint) 67%,transparent);border-radius:58% 42% 55% 45%/58% 53% 47% 42%;z-index:-1;transform:rotate(-5deg)}
+@media (width > 850px) and (aspect-ratio > 1/1) {
+  /* Show only the four corners of the illustration. Keep the viewer clear. */
+  main::before, main::after {
+    content:"";
+    position:absolute;
+    inset:0 0 auto;
+    z-index:-1;
+    pointer-events:none;
+    mix-blend-mode:multiply;
+    background-image:url(jardin.webp),url(jardin.webp);
+    background-repeat:no-repeat;
+    background-position:left top,right top;
+    --garden-width:clamp(42%,calc(88% - 390px),56%);
+    background-size:var(--garden-width) 224%;
+    height:min(38%,14vw);
+    mask-image:linear-gradient(to right,black 23%,transparent 24% 76%,black 77%);
+  }
+  main::after {
+    top:auto;
+    bottom:0;
+    background-position:left bottom,right bottom;
+    background-size:var(--garden-width) 182%;
+    height:min(40%,18vw);
+  }
+}
 @media(max-width:850px),(max-aspect-ratio:1/1) {
   main {height:max(565px,calc(100svh - 137px))}
   main::before {background-size:134% min(73vw,55%),136% min(73vw,55%);background-position:50% top,50% bottom;background-image:url(jardin.webp),url(jardin.webp);mask-image:linear-gradient(black,black 12%,transparent 29%,transparent 68%,black 86%)}
