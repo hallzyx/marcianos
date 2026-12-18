@@ -9,6 +9,26 @@
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<div class="apertura" aria-hidden="true">
+  <svg viewBox="0 0 620 900" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="verde" x1="0" y1="0" x2="1" y2=".5">
+        <stop stop-color="#084935"/><stop offset=".7" stop-color="#16805a"/><stop offset="1" stop-color="#71aa45"/>
+      </linearGradient>
+      <pattern id="nervios" width="460" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+        <path d="M0 1H460" stroke="#fff7ad" stroke-opacity=".25" stroke-width="3"/>
+      </pattern>
+      <path id="hoja" d="M-40 940Q-350 172 578 -30Q621 108 510 186L590 140Q595 307 352 395L556 333Q517 470 406 541L468 521Q384 756 -40 940Z"/>
+      <g id="palma">
+        <use href="#hoja" fill="url(#verde)"/>
+        <use href="#hoja" fill="url(#nervios)"/>
+        <path fill="#b7cf61" d="M-60 900Q400 230 578 -30Q245 377 -20 960Z"/>
+      </g>
+    </defs>
+    <use href="#palma"/>
+  </svg>
+  <svg viewBox="0 0 620 900" preserveAspectRatio="none"><use href="#palma"/></svg>
+</div>
 <main>
   <header>
     <svg viewBox="0 0 51 42" aria-hidden="true"><path id="sprig" d="M49 39Q23 36 8 11Q31 32 49 39M31 30Q4 39 0 24Q19 20 31 30M24 25Q1 15 4 2Q21 4 24 25M37 32Q21 16 29 4Q43 14 37 32"/></svg>
@@ -40,6 +60,10 @@
   <svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q170 52 340 24T720 16T1090 24T1440 22V46H0Z"/></svg>
   <div class="heading">Elige tu sabor</div>
   <nav aria-label="Sabores"></nav>
+  <div class="credito">
+    <span>Sitio desarrollado por <a href="mailto:neox1357@gmail.com?subject=Consulta%20sobre%20una%20web%20a%20medida">neox1357@gmail.com</a></span>
+    <span>¿Quieres una web a medida? Escríbeme.</span>
+  </div>
 </footer>
 <script src="catalogo.js"></script>
 <script src="vendor/three.min.js"></script>

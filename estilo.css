@@ -95,3 +95,58 @@ nav button[aria-pressed=true]::before {content:"";position:absolute;inset:0;back
   nav i {height:min(12vw,53px)}nav i::before {width:min(12.5vw,55px)}
 }
 @media(max-width:365px){.price{right:4%}}
+
+.credito {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:baseline;
+  gap:3px 20px;
+  margin:20px auto 0;
+  padding:15px 12px 8px;
+  max-width:850px;
+  border-top:1px solid #15483224;
+  text-align:center;
+  font-size:13px;
+  line-height:1.65;
+  color:#456350;
+}
+.credito a {color:#126147;text-underline-offset:3px}
+.credito a:hover,.credito a:focus-visible {color:#b92020}
+
+.apertura {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  .apertura {
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:5;
+    overflow:hidden;
+    pointer-events:none;
+    animation:revelar 1.1s both;
+  }
+  .apertura svg {
+    position:absolute;
+    bottom:-6%;
+    left:-5%;
+    width:76%;
+    height:116%;
+    transform-origin:bottom left;
+    animation:abrir 1s cubic-bezier(.42,0,.19,1) both;
+  }
+  .apertura svg:last-child {
+    left:auto;
+    right:-5%;
+    scale:-1 1;
+    translate:100% 0;
+    animation-delay:.07s;
+  }
+  @keyframes abrir {
+    from {transform:rotate(4deg)}
+    to {transform:rotate(-76deg) translateX(-12%)}
+  }
+  @keyframes revelar {
+    0%,45% {opacity:1}
+    100% {opacity:0;visibility:hidden}
+  }
+}
