@@ -1,46 +1,48 @@
-<!doctype html><html lang="es-PE"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Marcianos Juanita · Sabores</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;900&family=Lobster&family=Fraunces:opsz,wght@72,900&display=swap');
-*{box-sizing:border-box}body{margin:0;background:#fffaeb;color:#173f2a;font:700 16px 'DM Sans',sans-serif}header,nav,section,.tools{display:flex;align-items:center;justify-content:center}header{height:94px;justify-content:space-between;padding:0 6%;border-bottom:2px solid #21452c}strong{text-align:center;letter-spacing:2px;font-size:12px}em{display:block;color:#c52319;font:42px/.95 Lobster,cursive;letter-spacing:-1px}b{background:#ffce39;padding:8px 19px;border:2px solid;border-radius:40px;box-shadow:2px 3px;font-size:20px}small{font-size:14px}
-section{position:relative;isolation:isolate;height:max(435px,calc(100svh - 256px));overflow:hidden;background:repeating-conic-gradient(from 0deg,#fff3 0 10deg,transparent 10deg 20deg),radial-gradient(#fff9ea,var(--bg));border-bottom:2px solid}
-h1{position:absolute;font:900 min(var(--size),29vh) Fraunces,Georgia;letter-spacing:-.065em;color:var(--ink);margin:0;transform:translateY(-10%);text-shadow:0 .03em #fff6df;pointer-events:none}
-button{cursor:pointer;color:inherit;font:inherit;background:#fffbed;border:2px solid;border-radius:50%;width:48px;height:48px;box-shadow:2px 3px #173f2a;font-size:25px}button:hover{transform:translateY(-3px)}.arrow{position:absolute;left:4%;z-index:3}.next{left:auto;right:4%}
-#stage{height:90%;width:100%;position:absolute;top:0;touch-action:none;cursor:grab;filter:drop-shadow(12px 18px 9px #56220b38)}canvas{width:100%;height:100%}#photo{height:88%;position:absolute;left:50%;top:6%;transform:translateX(-50%) rotate(13deg)}
-.tools{position:absolute;bottom:14px;gap:15px;font-size:14px}.tools button{width:35px;height:35px;font-size:20px}
-nav{height:150px;gap:clamp(6px,2vw,32px)}nav button{border-radius:19px;width:clamp(65px,15vw,140px);height:108px;font-size:16px;box-shadow:none;border-color:transparent;background:none}nav img{height:66px;display:block;margin:0 auto 6px;transform:rotate(12deg)}nav [aria-pressed=true]{background:var(--bg);border-color:currentColor;box-shadow:2px 3px}
-@media(max-width:700px){header{height:78px}em{font-size:34px}b{font-size:17px;padding:7px 12px}section{height:max(440px,calc(100svh - 205px))}nav{height:120px;gap:0}nav button{width:19%;min-width:0;padding:0;font-size:clamp(10px,3vw,15px);height:94px}nav img{height:54px}h1{top:1%;transform:none;font-size:calc(var(--size)*1.25)}#stage{top:14%;height:75%}.arrow{width:39px;height:39px}}
-</style>
-<header><strong>MARCIANOS<em>Juanita</em></strong><b>S/ 1 <small>cada uno</small></b></header>
-<section><h1 aria-live="polite"></h1><div id="stage"><img id="photo" alt="Marciano Juanita"></div><button class="arrow" aria-label="Anterior" onclick="pick(i+4)">←</button><button class="arrow next" aria-label="Siguiente" onclick="pick(i+1)">→</button><div class="tools"><button aria-label="Alejar" onclick="zoom(-.2)">−</button><span>↻ Arrastra para girar</span><button aria-label="Acercar" onclick="zoom(.2)">+</button></div></section><nav aria-label="Sabores"></nav>
-<script>
-const names=['Chicha','Maracuyá','Mango','Fresa','Chocolate'],bg=['#dfc3ed','#ffe680','#ffc27a','#ffb6b3','#e9c19e'],ink=['#602258','#a84a00','#bc4100','#c41d2a','#642d1b'],nav=document.querySelector('nav'),stage=document.querySelector('#stage'),photo=document.querySelector('#photo')
-let i,scale,model,paint=()=>{},change=()=>{}
-names.forEach((n,k)=>nav.innerHTML+='<button onclick="pick('+k+')"><img alt="" src="'+k+'.webp">'+n+'</button>')
-function pick(k){i=k%5;scale=1;document.body.style.cssText='--bg:'+bg[i]+';--ink:'+ink[i]+';--size:'+ [21,15,20,25,14][i]+'vw';document.querySelector('h1').textContent=names[i];photo.src=i+'.webp';[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));change()}
-function zoom(v){scale=Math.max(.7,Math.min(2,scale+v));photo.style.scale=scale;paint()}
-pick(3)
-</script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script>
-const T=THREE,renderer=new T.WebGLRenderer({alpha:true,antialias:true}),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,30)
-cam.position.z=8;renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.append(renderer.domElement)
-const profile=[[12,78],[37,84],[115,17],[122,23],[145,24],[150,20],[160,61],[182,91],[205,100],[400,100],[780,105],[850,114],[875,116]],pos=[],uv=[],idx=[]
-for(let y=12;y<=875;y++){
-let k=profile.findIndex(p=>p[0]>=y),[end,r]=profile[k]
-if(k){let [start,a]=profile[k-1];r=a+(r-a)*(y-start)/(end-start)}
-for(let j=0;j<=96;j++){
-let t=j*Math.PI/48-Math.PI,s=Math.sin(t),c=Math.cos(t),p=pos.length/3,w=r*(1+.014*Math.sin(t*13+y*.02))
-pos.push(w*s/443,(443-y)/443,w*c/443*(y<115?.22+y*.005:y>800?1-(y-800)/83:1))
-uv.push(.5+s*(r-3)/250,1-y/887)
-if(j&&y>12)idx.push(p-98,p-97,p,p-98,p,p-1)
-}}
-let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals()
-let mat=new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.55});model=new T.Mesh(g,mat);scene.add(model,new T.AmbientLight(0xffffff,2));let light=new T.DirectionalLight(0xfff7ee,1.65);light.position.set(-3,4,5);scene.add(light)
-paint=()=>{model.scale.setScalar(.87*scale);renderer.render(scene,cam)}
-function resize(){let w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.right=w/h;cam.left=-w/h;cam.updateProjectionMatrix();paint()}
-let maps=names.map((_,j)=>new T.TextureLoader().load(j+'.webp',m=>{m.colorSpace=T.SRGBColorSpace;if(j===i)change()}))
-change=()=>{model.rotation.set(0,0,-.23,'ZXY');model.visible=!!maps[i].image;photo.hidden=model.visible;mat.map=maps[i];mat.needsUpdate=true;paint()}
-change();resize();onresize=resize
-stage.onpointerdown=e=>stage.setPointerCapture(e.pointerId)
-stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId)){model.rotation.y+=e.movementX*.021;model.rotation.x=Math.max(-.9,Math.min(.9,model.rotation.x+e.movementY*.01));paint()}}
-</script></html>
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff7de">
+  <title>Marcianos Juanita · Elige tu sabor</title>
+  <link rel="preload" href="3.webp" as="image">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 51 42" aria-hidden="true"><path id="sprig" d="M49 39Q23 36 8 11Q31 32 49 39M31 30Q4 39 0 24Q19 20 31 30M24 25Q1 15 4 2Q21 4 24 25M37 32Q21 16 29 4Q43 14 37 32"/></svg>
+    <div>MARCIANOS<strong>Juanita</strong></div>
+    <svg viewBox="0 0 51 42" aria-hidden="true"><use href="#sprig"/></svg>
+  </header>
+  <section aria-label="Marcianos por sabor">
+    <button class="arrow prev" aria-label="Sabor anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="details" aria-live="polite">
+      <div class="kicker">Sabor a</div>
+      <h1>Fresa</h1>
+      <p>Dulce, jugosa y bien heladita.</p>
+      <div class="price"><b>S/ 1</b> cada uno</div>
+    </div>
+    <div class="viewer">
+      <div id="stage" tabindex="0" aria-label="Gira el marciano con el dedo o las flechas del teclado">
+        <img id="photo" src="3.webp" alt="Marciano Juanita">
+      </div>
+      <div class="tools">
+        <button id="minus" aria-label="Alejar">−</button>
+        <span><svg viewBox="0 0 32 22" aria-hidden="true"><path d="M13 17C-6 16 0 4 16 4s21 11 4 13m4-5-5 5 6 3"/></svg>Arrastra para girar</span>
+        <button id="plus" aria-label="Acercar">+</button>
+      </div>
+    </div>
+    <button class="arrow next" aria-label="Siguiente sabor"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </section>
+</main>
+<footer>
+  <svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q170 52 340 24T720 16T1090 24T1440 22V46H0Z"/></svg>
+  <div class="heading">Elige tu sabor</div>
+  <nav aria-label="Sabores"></nav>
+</footer>
+<script src="catalogo.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="marciano.js"></script>
+</body>
+</html>
