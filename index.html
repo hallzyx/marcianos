@@ -9,8 +9,98 @@
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div class="apertura" aria-hidden="true">
-  <svg viewBox="0 0 620 900" preserveAspectRatio="none">
+<div class="apertura">
+<div class="viaje" aria-hidden="true">
+  <div class="oceano">
+    <svg viewBox="0 0 1000 800" class="postal" aria-hidden="true">
+      <defs>
+        <linearGradient id="sol" x2="0" y2="1">
+          <stop stop-color="#fffdd7"/><stop offset="1" stop-color="#ffcf52"/>
+        </linearGradient>
+        <linearGradient id="arena" x2="0" y2="1">
+          <stop stop-color="#ffcb71"/><stop offset=".64" stop-color="#fff0b7"/><stop offset="1" stop-color="#ffbc60"/>
+        </linearGradient>
+        <linearGradient id="tronco">
+          <stop stop-color="#743928"/><stop offset=".55" stop-color="#b56430"/><stop offset="1" stop-color="#ffb242"/>
+        </linearGradient>
+        <path id="nube" d="M0 0Q4-15 44-16Q55-56 91-42Q126-124 192-51Q237-63 251-18Q307-12 314 0Z" fill="#fffbea"/>
+        <path id="gaviota" d="M-25-6Q-10-10 0-2Q11-14 26-9Q10-8 0 5Q-12-5-25-6" fill="#14606a"/>
+        <g id="rama">
+          <path d="M0 0Q111-103 186 28Q157 4 134 2L116-21L122 1L93-5L82-26L85-6L65-7L52-20L56-7Q30-10 0 0" fill="currentColor"/>
+          <path d="M0 0Q104-61 177 18Q104-53 0 0" fill="#e4ee71"/>
+        </g>
+        <g id="copa">
+          <use href="#rama" transform="rotate(-48) scale(.84)" color="#549b22"/>
+          <use href="#rama" transform="scale(-.94 .94) rotate(-36)" color="#78b830"/>
+          <use href="#rama" transform="rotate(-10)" color="#23984b"/>
+          <use href="#rama" transform="scale(-1 1) rotate(8)" color="#04765b"/>
+          <use href="#rama" transform="rotate(34) scale(.89)" color="#006750"/>
+          <use href="#rama" transform="scale(-.82 .82) rotate(43)" color="#0c9151"/>
+          <use href="#rama" transform="rotate(70) scale(.61)" color="#04503d"/>
+          <circle cx="11" cy="10" r="13" fill="#704023"/><circle cx="-11" cy="13" r="12" fill="#95451c"/>
+          <circle cy="24" r="10" fill="#c47220"/>
+        </g>
+        <g id="cocotero">
+          <path fill="url(#tronco)" d="M-19 2Q-5-182-116-290Q6-198 28 2Z"/>
+          <path d="M-16-26l37-7-36 1M-14-62l29-8-30 2M-18-101l24-9-26 3M-28-141l22-10-24 5M-42-177l19-10-21 6M-61-211l14-10-18 6" fill="#814125"/>
+          <g transform="translate(-112 -283)"><use href="#copa" class="brisa"/></g>
+        </g>
+        <g id="matorral">
+          <path fill="#036d52" d="M0 0Q-50 0-80-54Q-38-50-21-24Q-42-64-27-94Q-4-76-1-42Q18-96 47-103Q53-76 28-38Q73-67 87-54Q61-7 0 0"/>
+          <path fill="#88bd32" d="M0 0Q-39-12-36-53Q-8-34 0-7Q8-58 36-62Q37-36 0 0"/>
+          <path fill="#ff5836" d="M0-10Q-32-15-15-28Q-9-31-6-25Q-10-47 5-44Q17-43 9-28Q30-34 25-20Q20-10 9-13Q12 5-4 1Q-12-3 0-10"/>
+          <circle cx="3" cy="-18" r="6" fill="#ffdd42"/>
+        </g>
+        <path id="chispa" fill="white" d="M0-15Q1-1 12 0Q1 1 0 15Q-1 1-12 0Q-1-1 0-15"/>
+        <pattern id="olas" width="385" height="108" patternUnits="userSpaceOnUse">
+          <path fill="#fffbd4" opacity=".57" d="M7 18q48-6 95 0q-53 4-95 0M116 57q33-6 51 0q-22 3-51 0M237 90q62-7 110 0q-65 5-110 0M203 5h27l-9 3zM304 37h64l-41 4z"/>
+        </pattern>
+      </defs>
+      <g class="cielo">
+        <circle cx="540" cy="318" r="192" fill="#fffac2" opacity=".24"/>
+        <circle cx="540" cy="318" r="155" fill="#fffac2" opacity=".42"/>
+        <circle cx="540" cy="318" r="131" fill="url(#sol)"/>
+        <use href="#nube" transform="translate(-44 226) scale(1.1)"/>
+        <use href="#nube" transform="translate(742 145) scale(.78)"/>
+        <use href="#nube" transform="translate(618 241) scale(.36)"/>
+        <g class="vuelo">
+          <use href="#gaviota" x="635" y="113"/>
+          <use href="#gaviota" transform="translate(679 92) scale(.74)"/>
+          <use href="#gaviota" transform="translate(699 125) scale(.48)"/>
+        </g>
+        <path d="M-1200 400H-490Q-365 314-298 340Q-183 210-80 340Q20 273 143 369L293 400H709L879 355Q956 277 1031 321Q1178 209 1260 340L1460 400H2200V412H-1200Z" fill="#4ebeb4"/>
+      </g>
+      <rect x="-2000" y="400" width="5000" height="76" fill="#019db4"/>
+      <path fill="#29cccb" d="M-2000 465H3000V490H-2000Z"/>
+      <rect class="oleaje" x="-2000" y="404" width="5000" height="2000" fill="url(#olas)"/>
+      <g class="destellos">
+        <use href="#chispa" x="163" y="484"/><use href="#chispa" x="340" y="661"/>
+        <use href="#chispa" x="857" y="597"/><use href="#chispa" x="724" y="733"/>
+      </g>
+      <ellipse class="espuma" cx="500" cy="545" rx="353" ry="66" fill="none" stroke="#fff" stroke-width="10"/>
+      <g class="isla">
+        <ellipse cx="500" cy="545" rx="384" ry="65" fill="#89f9de"/>
+        <ellipse cx="501" cy="537" rx="353" ry="52" fill="#fffde0"/>
+        <path d="M161 538Q241 483 318 474Q445 422 601 452Q769 472 839 534Q692 584 496 565Q353 582 161 538Z" fill="url(#arena)"/>
+        <ellipse cx="475" cy="500" rx="226" ry="19" fill="#dc8c3c" opacity=".52"/>
+        <g transform="translate(416 488)"><use class="crece" href="#cocotero"/></g>
+        <g transform="translate(483 478) scale(-.71 .71)"><use class="crece segunda" href="#cocotero"/></g>
+        <g transform="translate(660 513) rotate(12)">
+          <path stroke="#9d582b" stroke-width="7" d="M0 0V-133"/>
+          <path fill="#eb342a" d="M-109-92Q0-202 109-92Q84-69 60-92Q30-72 0-92Q-30-72-60-92Q-84-69-109-92"/>
+          <path fill="#fff6ca" d="M-60-92Q-37-134 0-147V-92Q-30-72-60-92M0-147Q45-130 60-92Q85-69 109-92Q55-147 0-147"/>
+        </g>
+        <use href="#matorral" transform="translate(363 510) scale(1.18)"/>
+        <use href="#matorral" transform="translate(435 507) scale(-.76 .76)"/>
+        <use href="#matorral" transform="translate(494 504) scale(.91)"/>
+        <use href="#matorral" transform="translate(730 529) scale(.68)"/>
+        <path d="M267 530l25-3-10 5M523 545l50-6-29 9M578 514l22-2-11 5" fill="#e8a044"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+  <svg aria-hidden="true" viewBox="0 0 620 900" preserveAspectRatio="none">
     <defs>
       <linearGradient id="verde" x1="0" y1="0" x2="1" y2=".5">
         <stop stop-color="#084935"/><stop offset=".7" stop-color="#16805a"/><stop offset="1" stop-color="#71aa45"/>
@@ -27,8 +117,23 @@
     </defs>
     <use href="#palma"/>
   </svg>
-  <svg viewBox="0 0 620 900" preserveAspectRatio="none"><use href="#palma"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 620 900" preserveAspectRatio="none"><use href="#palma"/></svg>
+  <button class="saltar" type="button">Saltar intro</button>
 </div>
+<script>
+  const intro = document.querySelector('.apertura')
+  const finishIntro = () => {
+    intro.remove()
+    document.removeEventListener('keydown', escapeIntro)
+  }
+  const escapeIntro = event => { if (event.key === 'Escape') finishIntro() }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) finishIntro()
+  else {
+    intro.querySelector('.saltar').onclick = finishIntro
+    document.addEventListener('keydown', escapeIntro)
+    intro.onanimationend = event => { if (event.target === intro) finishIntro() }
+  }
+</script>
 <main>
   <header>
     <svg viewBox="0 0 51 42" aria-hidden="true"><path id="sprig" d="M49 39Q23 36 8 11Q31 32 49 39M31 30Q4 39 0 24Q19 20 31 30M24 25Q1 15 4 2Q21 4 24 25M37 32Q21 16 29 4Q43 14 37 32"/></svg>
